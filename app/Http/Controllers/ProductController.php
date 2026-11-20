@@ -15,32 +15,34 @@ class ProductController extends Controller
      */
   public function index(Request $request)
 {
-    $query = Product::with(['category', 'supplier'])
-        ->orderBy('category_id')
-        ->orderBy('name');
-
-    if ($request->filled('supplier')) {
-        $query->where('supplier_id', $request->supplier);
-    }
-
-    $products = $query->get();
-
     $categories = Category::with([
-        'products' => function ($query) {
-            $query->latest();
+        'products' => function ($query) use ($request) {
+
+            $query->with(['category', 'supplier']);
+
+            if ($request->filled('search')) {
+                $query->where('name', 'like', '%' . $request->search . '%');
+            }
+
+            if ($request->filled('category')) {
+                $query->where('category_id', $request->category);
+            }
+
+            if ($request->filled('supplier')) {
+                $query->where('supplier_id', $request->supplier);
+            }
+
+            $query->orderBy('name');
         }
-    ])->withCount('products')->get();
+    ])
+    ->withCount('products')
+    ->get();
 
-    $supplier = null;
-
-    if ($request->filled('supplier')) {
-        $supplier = Supplier::find($request->supplier);
-    }
+    $suppliers = Supplier::all();
 
     return view('products.index', compact(
-        'products',
         'categories',
-        'supplier'
+        'suppliers'
     ));
 }
 

@@ -299,7 +299,17 @@
     <span>Barang Keluar</span>
 </a>
 
-            <hr class="sidebar-divider">
+<div class="menu-title">
+    Lainnya
+</div>
+
+<a href="{{ route('activities.index') }}"
+   class="sidebar-link {{ request()->routeIs('activities.*') ? 'active' : '' }}">
+    <i class="bi bi-clock-history"></i>
+    <span>Riwayat Aktivitas</span>
+</a>
+
+<hr class="sidebar-divider">
 
             <form method="POST" action="{{ route('logout') }}">
                 @csrf

@@ -9,6 +9,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\BarangMasukController;
 use App\Http\Controllers\BarangKeluarController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ActivityController;
 
 Route::get('/', function () {
     return redirect()->route('dashboard');
@@ -43,6 +44,11 @@ Route::middleware('auth')->group(function () {
             'store',
             'destroy'
         ]);
+
+        Route::resource('activities', ActivityController::class)
+    ->only([
+        'index'
+    ]);
 
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');

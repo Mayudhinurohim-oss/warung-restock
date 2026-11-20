@@ -865,3 +865,124 @@ body{
     background:#1b2335;
     color:#fff;
 }
+
+/* ===========================
+   TOOLBAR
+=========================== */
+
+.toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:30px 0;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.toolbar form{
+    width:100%;
+}
+
+.toolbar-box{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.toolbar-search{
+    display:flex;
+    align-items:center;
+    width:340px;
+    height:56px;
+    background:rgba(255,255,255,.95);
+    border-radius:16px;
+    padding:0 18px;
+    transition:.3s;
+}
+
+.toolbar-search i{
+    font-size:20px;
+    color:#94a3b8;
+    margin-right:12px;
+}
+
+.toolbar-search input{
+    width:100%;
+    border:none;
+    outline:none;
+    background:transparent;
+    font-size:15px;
+}
+
+.toolbar-search:focus-within{
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(37,99,235,.15);
+}
+
+.toolbar-box select{
+    width:220px;
+    height:56px;
+    border:none;
+    outline:none;
+    border-radius:16px;
+    background:rgba(255,255,255,.95);
+    padding:0 18px;
+    font-size:15px;
+    transition:.3s;
+}
+
+.toolbar-box select:focus{
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(37,99,235,.15);
+}
+
+.btn-toolbar-search{
+    height:56px;
+    padding:0 26px;
+    border:none;
+    border-radius:16px;
+    background:#2563eb;
+    color:#fff;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-toolbar-search:hover{
+    background:#1d4ed8;
+}
+
+.btn-toolbar-reset{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:56px;
+    padding:0 24px;
+    border-radius:16px;
+    background:#64748b;
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-toolbar-reset:hover{
+    background:#475569;
+    color:#fff;
+}
+
+@media(max-width:992px){
+
+    .toolbar-box{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .toolbar-search,
+    .toolbar-box select,
+    .btn-toolbar-search,
+    .btn-toolbar-reset{
+        width:100%;
+    }
+
+}
