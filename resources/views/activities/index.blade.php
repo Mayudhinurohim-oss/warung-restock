@@ -2,135 +2,146 @@
 
 @section('content')
 
-<div class="container-fluid">
+<!-- =======================================================
+    ACTIVITY HEADER
+======================================================= -->
 
-    <div class="page-header mb-4">
-        <div>
-            <h2 class="fw-bold mb-1">
-                <i class="bi bi-clock-history me-2"></i>
-                Riwayat Aktivitas
-            </h2>
+<div class="product-header">
 
-            <p class="text-muted mb-0">
-                Menampilkan seluruh aktivitas yang terjadi pada sistem.
-            </p>
+    <div class="product-header-left">
+
+        <div class="product-icon">
+            <i class="bi bi-clock-history"></i>
         </div>
+
+        <div>
+
+            <h1 class="product-title">
+                Riwayat Aktivitas
+            </h1>
+
+            <p class="product-subtitle">
+                Lihat seluruh aktivitas yang terjadi pada sistem.
+            </p>
+
+        </div>
+
     </div>
 
-    <div class="card shadow-sm border-0 rounded-4">
+    <div class="toolbar">
 
-        <div class="card-body">
+        <form action="{{ route('activities.index') }}" method="GET">
 
-            <div class="row g-3 mb-4">
+            <div class="toolbar-box">
 
-                <div class="col-md-5">
+                <div class="toolbar-search">
+
+                    <i class="bi bi-search"></i>
+
                     <input
                         type="text"
-                        class="form-control"
-                        placeholder="Cari aktivitas...">
+                        name="search"
+                        placeholder="Cari aktivitas..."
+                        value="{{ request('search') }}">
+
                 </div>
 
-                <div class="col-md-3">
-                    <select class="form-select">
-                        <option>Semua Aktivitas</option>
-                        <option>Tambah</option>
-                        <option>Edit</option>
-                        <option>Hapus</option>
-                        <option>Barang Masuk</option>
-                        <option>Barang Keluar</option>
-                    </select>
-                </div>
+                <select name="activity">
 
-                <div class="col-md-2">
-                    <input type="date" class="form-control">
-                </div>
+                    <option value="">Semua Aktivitas</option>
 
-                <div class="col-md-2">
-                    <input type="date" class="form-control">
-                </div>
+                    <option value="create">Tambah</option>
+
+                    <option value="update">Edit</option>
+
+                    <option value="delete">Hapus</option>
+
+                    <option value="in">Barang Masuk</option>
+
+                    <option value="out">Barang Keluar</option>
+
+                </select>
+
+                <button class="btn-toolbar-search">
+
+                    <i class="bi bi-search"></i>
+
+                    Cari
+
+                </button>
+
+                <a
+                    href="{{ route('activities.index') }}"
+                    class="btn-toolbar-reset">
+
+                    Reset
+
+                </a>
 
             </div>
 
-            <div class="table-responsive">
-
-                <table class="table align-middle">
-
-                    <thead>
-
-                        <tr>
-                            <th>Waktu</th>
-                            <th>Aktivitas</th>
-                            <th>Modul</th>
-                            <th>Deskripsi</th>
-                            <th>Pengguna</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        @forelse($activities as $activity)
-
-                            <tr>
-
-                                <td>
-                                    {{ $activity->created_at->format('d M Y H:i') }}
-                                </td>
-
-                                <td>
-
-                                    {{-- badge nanti kita isi --}}
-
-                                </td>
-
-                                <td>
-                                    {{ $activity->module }}
-                                </td>
-
-                                <td>
-                                    {{ $activity->description }}
-                                </td>
-
-                                <td>
-                                    {{ $activity->user->name ?? '-' }}
-                                </td>
-
-                            </tr>
-
-                        @empty
-
-                            <tr>
-
-                                <td colspan="5" class="text-center py-5">
-
-                                    <i class="bi bi-clock-history display-5 text-secondary"></i>
-
-                                    <p class="mt-3 mb-0">
-                                        Belum ada aktivitas.
-                                    </p>
-
-                                </td>
-
-                            </tr>
-
-                        @endforelse
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <div class="mt-3">
-
-                {{ $activities->links() }}
-
-            </div>
-
-        </div>
+        </form>
 
     </div>
 
 </div>
+
+<section class="product-category">
+
+    <div class="category-top">
+
+        <div class="category-title">
+
+            <i class="bi bi-clock-history"></i>
+
+            <div>
+
+                <h3>
+                    Riwayat Aktivitas
+                </h3>
+
+                <span>
+                    Aktivitas terbaru sistem
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="product-table">
+
+            <thead>
+
+                <tr>
+
+                    <th width="180">Waktu</th>
+
+                    <th width="130">Aktivitas</th>
+
+                    <th width="120">Modul</th>
+
+                    <th>Deskripsi</th>
+
+                    <th width="140">Pengguna</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {{-- nanti kita isi datanya --}}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
 
 @endsection
