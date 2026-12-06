@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Supplier;
 use App\Models\Product;
 use App\Models\Category;
+use App\Models\Activity;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -79,7 +80,7 @@ return view('products.create', compact('categories', 'suppliers'));
         $foto = $request->file('foto')->store('products', 'public');
     }
 
-    Product::create([
+    $product =Product::create([
         'category_id' => $request->category_id,
         'supplier_id' => $request->supplier_id,
         'name'        => $request->name,
@@ -89,6 +90,12 @@ return view('products.create', compact('categories', 'suppliers'));
         'min_stock'   => $request->min_stock,
         'foto'        => $foto,
     ]);
+    Activity::create([
+    'user_id' => auth()->id(),
+    'activity' => 'create',
+    'module' => 'Produk',
+    'description' => 'Menambahkan produk "' . $product->name . '"',
+]);
 
     return redirect()->route('products.index')
         ->with('success', 'Produk berhasil ditambahkan.');
@@ -155,6 +162,12 @@ return view('products.edit', compact(
     $product->min_stock   = $request->min_stock;
 
     $product->save();
+    Activity::create([
+    'user_id' => auth()->id(),
+    'activity' => 'update',
+    'module' => 'Produk',
+    'description' => 'Mengubah produk "' . $product->name . '"',
+]);
 
     return redirect()->route('products.index')
         ->with('success', 'Produk berhasil diperbarui.');
@@ -171,7 +184,14 @@ return view('products.edit', compact(
         Storage::disk('public')->delete($product->foto);
     }
 
+    Activity::create([
+    'user_id' => auth()->id(),
+    'activity' => 'delete',
+    'module' => 'Produk',
+    'description' => 'Menghapus produk "' . $product->name . '"',
+]);
     $product->delete();
+    
 
     return redirect()->route('products.index')
         ->with('success', 'Produk berhasil dihapus.');

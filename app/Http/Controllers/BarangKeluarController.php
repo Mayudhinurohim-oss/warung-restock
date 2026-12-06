@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\BarangKeluar;
 use App\Models\Product;
+use App\Models\Activity;
 use Illuminate\Http\Request;
 
 class BarangKeluarController extends Controller
@@ -32,6 +33,13 @@ public function destroy($id)
     $product = Product::findOrFail($barangKeluar->product_id);
     $product->increment('stock', $barangKeluar->jumlah);
 
+
+    Activity::create([
+    'user_id' => auth()->id(),
+    'activity' => 'delete',
+    'module' => 'Barang Keluar',
+    'description' => 'Menghapus transaksi barang keluar produk "' . $product->name . '"',
+]);
     // Hapus transaksi
     $barangKeluar->delete();
 
@@ -66,6 +74,12 @@ public function store(Request $request)
     ]);
 
     $product->decrement('stock', $request->jumlah);
+    Activity::create([
+    'user_id' => auth()->id(),
+    'activity' => 'out',
+    'module' => 'Barang Keluar',
+    'description' => 'Mengeluarkan ' . $request->jumlah . ' ' . $product->unit . ' produk "' . $product->name . '"',
+]);
 
     return redirect()
         ->route('barang-keluar.index')

@@ -124,12 +124,69 @@
 </div>
 
 <!-- =======================================================
-    CATEGORY LOOP
+    CATEGORY TAB
 ======================================================= -->
+
+<ul class="nav nav-pills category-tabs mb-4" id="categoryTab" role="tablist">
 
 @foreach($categories as $category)
 
 @if($category->products->count())
+
+<li class="nav-item me-2" role="presentation">
+
+    <button
+        class="nav-link {{ $loop->first ? 'active' : '' }}"
+        id="tab{{ $category->id }}"
+        data-bs-toggle="pill"
+        data-bs-target="#category{{ $category->id }}"
+        type="button">
+
+        @switch($category->nama)
+
+    @case('Makanan')
+        🍕
+        @break
+
+    @case('Minuman')
+        🥤
+        @break
+
+    @case('Rokok')
+        🚬
+        @break
+
+    @case('Sembako')
+        🛒
+        @break
+
+    @default
+        📦
+
+@endswitch
+
+{{ $category->nama }}
+
+    </button>
+
+</li>
+
+@endif
+
+@endforeach
+
+</ul>
+
+<div class="tab-content">
+
+@foreach($categories as $category)
+
+@if($category->products->count())
+
+<div
+    class="tab-pane fade {{ $loop->first ? 'show active' : '' }}"
+    id="category{{ $category->id }}"
+    role="tabpanel">
 
 <section class="product-category">
 
@@ -384,11 +441,11 @@
 </div>
 
 </section>
-
+</div>
 @endif
 
 @endforeach
-
+</div>
 @push('scripts')
 
 <script>
