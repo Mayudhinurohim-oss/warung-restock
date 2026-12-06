@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SupplierController;
@@ -10,6 +11,10 @@ use App\Http\Controllers\BarangMasukController;
 use App\Http\Controllers\BarangKeluarController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ActivityController;
+
+Route::get('/laporan',
+[LaporanController::class, 'index'])
+->name('laporan.index');
 
 Route::get('/', function () {
     return redirect()->route('dashboard');

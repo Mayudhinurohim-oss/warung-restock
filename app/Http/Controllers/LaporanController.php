@@ -2,64 +2,53 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Laporan;
+use App\Models\BarangMasuk;
+use App\Models\BarangKeluar;
 use Illuminate\Http\Request;
 
 class LaporanController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(Request $request)
     {
-        //
-    }
+        $jenis = $request->jenis;
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
+        $barangMasuk = BarangMasuk::with('product')
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'tanggal' => $item->tanggal,
+                    'jenis' => 'Barang Masuk',
+                    'produk' => $item->product->name,
+                    'jumlah' => $item->jumlah,
+                    'keterangan' => $item->keterangan,
+                ];
+            });
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+        $barangKeluar = BarangKeluar::with('product')
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'tanggal' => $item->tanggal,
+                    'jenis' => 'Barang Keluar',
+                    'produk' => $item->product->name,
+                    'jumlah' => $item->jumlah,
+                    'keterangan' => $item->keterangan,
+                ];
+            });
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Laporan $laporan)
-    {
-        //
-    }
+        $laporan = $barangMasuk
+            ->merge($barangKeluar)
+            ->sortByDesc('tanggal')
+            ->values();
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Laporan $laporan)
-    {
-        //
-    }
+        if ($jenis == 'masuk') {
+            $laporan = $laporan->where('jenis', 'Barang Masuk')->values();
+        }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Laporan $laporan)
-    {
-        //
-    }
+        if ($jenis == 'keluar') {
+            $laporan = $laporan->where('jenis', 'Barang Keluar')->values();
+        }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Laporan $laporan)
-    {
-        //
+        return view('laporan.index', compact('laporan'));
     }
 }
