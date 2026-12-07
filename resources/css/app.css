@@ -1006,6 +1006,13 @@ body{
 
 .category-tabs .nav-link{
 
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+    min-width:280px;     
+
     border:none;
 
     background:#171b22;
@@ -1025,6 +1032,7 @@ body{
     border:1px solid rgba(255,255,255,.08);
 
 }
+
 
 .category-tabs .nav-link:hover{
 
@@ -1068,4 +1076,40 @@ body{
 
     }
 
+}
+
+/* ==========================================
+   LAPORAN FILTER
+========================================== */
+
+.toolbar-box{
+    align-items:flex-end;
+}
+
+.toolbar-field{
+    display:flex;
+    flex-direction:column;
+}
+
+.toolbar-field label{
+    color:#cbd5e1;
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+.toolbar-field input{
+    width:220px;
+    height:56px;
+}
+
+.btn-toolbar-search,
+.btn-toolbar-reset{
+    height:56px;
+}
+
+.badge-keluar{
+    background:#ef4444;
+    color:#fff;
+    border:none;
 }

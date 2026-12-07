@@ -10,9 +10,13 @@ class LaporanController extends Controller
 {
     public function index(Request $request)
     {
-        $jenis = $request->jenis;
-
         $barangMasuk = BarangMasuk::with('product')
+            ->when($request->tanggal_awal, function ($query) use ($request) {
+                $query->whereDate('tanggal', '>=', $request->tanggal_awal);
+            })
+            ->when($request->tanggal_akhir, function ($query) use ($request) {
+                $query->whereDate('tanggal', '<=', $request->tanggal_akhir);
+            })
             ->get()
             ->map(function ($item) {
                 return [
@@ -25,6 +29,12 @@ class LaporanController extends Controller
             });
 
         $barangKeluar = BarangKeluar::with('product')
+            ->when($request->tanggal_awal, function ($query) use ($request) {
+                $query->whereDate('tanggal', '>=', $request->tanggal_awal);
+            })
+            ->when($request->tanggal_akhir, function ($query) use ($request) {
+                $query->whereDate('tanggal', '<=', $request->tanggal_akhir);
+            })
             ->get()
             ->map(function ($item) {
                 return [
@@ -41,14 +51,25 @@ class LaporanController extends Controller
             ->sortByDesc('tanggal')
             ->values();
 
-        if ($jenis == 'masuk') {
+        if ($request->jenis == 'masuk') {
             $laporan = $laporan->where('jenis', 'Barang Masuk')->values();
         }
 
-        if ($jenis == 'keluar') {
+        if ($request->jenis == 'keluar') {
             $laporan = $laporan->where('jenis', 'Barang Keluar')->values();
         }
 
-        return view('laporan.index', compact('laporan'));
+        $totalBarangMasuk = $barangMasuk->count();
+        $totalBarangKeluar = $barangKeluar->count();
+        $totalTransaksi = $laporan->count();
+        $totalJumlahBarang = $barangMasuk->sum('jumlah') + $barangKeluar->sum('jumlah');
+
+        return view('laporan.index', compact(
+            'laporan',
+            'totalBarangMasuk',
+            'totalBarangKeluar',
+            'totalTransaksi',
+            'totalJumlahBarang'
+        ));
     }
 }

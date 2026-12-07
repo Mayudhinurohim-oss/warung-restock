@@ -309,6 +309,15 @@
     <span>Riwayat Aktivitas</span>
 </a>
 
+   <a href="{{ route('laporan.index') }}"
+   class="sidebar-link {{ request()->routeIs('laporan.*') ? 'active' : '' }}">
+
+    <i class="bi bi-file-earmark-bar-graph"></i>
+
+    <span>Laporan</span>
+
+</a>
+
 <hr class="sidebar-divider">
 
             <form method="POST" action="{{ route('logout') }}">

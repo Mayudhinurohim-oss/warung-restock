@@ -1,3 +1,4 @@
+```blade
 @extends('layouts.admin')
 
 @section('content')
@@ -38,52 +39,36 @@
 
     <form action="{{ route('laporan.index') }}" method="GET">
 
-        <div class="toolbar-box">
+        <div class="toolbar-box align-items-end">
 
-            <input
-                type="date"
-                name="tanggal_awal"
-                class="form-control"
-                value="{{ request('tanggal_awal') }}">
+            <div class="toolbar-field">
+                <label>Tanggal Awal</label>
 
-            <input
-                type="date"
-                name="tanggal_akhir"
-                class="form-control"
-                value="{{ request('tanggal_akhir') }}">
+                <input
+                    type="date"
+                    name="tanggal_awal"
+                    class="form-control"
+                    value="{{ request('tanggal_awal') }}">
+            </div>
 
-            <select name="jenis">
+            <div class="toolbar-field">
+                <label>Tanggal Akhir</label>
 
-                <option value="">
-                    Semua Transaksi
-                </option>
+                <input
+                    type="date"
+                    name="tanggal_akhir"
+                    class="form-control"
+                    value="{{ request('tanggal_akhir') }}">
+            </div>
 
-                <option value="masuk"
-                    {{ request('jenis') == 'masuk' ? 'selected' : '' }}>
-                    Barang Masuk
-                </option>
-
-                <option value="keluar"
-                    {{ request('jenis') == 'keluar' ? 'selected' : '' }}>
-                    Barang Keluar
-                </option>
-
-            </select>
-
-            <button class="btn-toolbar-search">
-
+            <button type="submit" class="btn-toolbar-search">
                 <i class="bi bi-search"></i>
-
                 Tampilkan
-
             </button>
 
-            <a
-                href="{{ route('laporan.index') }}"
-                class="btn-toolbar-reset">
-
+            <a href="{{ route('laporan.index') }}"
+               class="btn-toolbar-reset">
                 Reset
-
             </a>
 
         </div>
@@ -92,7 +77,150 @@
 
 </div>
 
-@endsection
+
+<!-- =======================================================
+    STAT CARD
+======================================================= -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="stat-card">
+
+            <div class="card-body d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <div class="stat-title">
+                        Barang Masuk
+                    </div>
+
+                    <div class="stat-value">
+                        {{ $totalBarangMasuk }}
+                    </div>
+
+                    <div class="stat-desc">
+                        Total transaksi masuk
+                    </div>
+
+                </div>
+
+                <div class="stat-icon icon-green">
+
+                    <i class="bi bi-box-arrow-in-down"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="stat-card">
+
+            <div class="card-body d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <div class="stat-title">
+                        Barang Keluar
+                    </div>
+
+                    <div class="stat-value">
+                        {{ $totalBarangKeluar }}
+                    </div>
+
+                    <div class="stat-desc">
+                        Total transaksi keluar
+                    </div>
+
+                </div>
+
+                <div class="stat-icon icon-red">
+
+                    <i class="bi bi-box-arrow-up"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="stat-card">
+
+            <div class="card-body d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <div class="stat-title">
+                        Total Transaksi
+                    </div>
+
+                    <div class="stat-value">
+                        {{ $totalTransaksi }}
+                    </div>
+
+                    <div class="stat-desc">
+                        Barang masuk & barang keluar
+                    </div>
+
+                </div>
+
+                <div class="stat-icon icon-blue">
+
+                    <i class="bi bi-arrow-left-right"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+
+        <div class="stat-card">
+
+            <div class="card-body d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <div class="stat-title">
+                        Total Item
+                    </div>
+
+                    <div class="stat-value">
+                        {{ $totalJumlahBarang }}
+                    </div>
+
+                    <div class="stat-desc">
+                        Total barang diproses
+                    </div>
+
+                </div>
+
+                <div class="stat-icon icon-purple">
+
+                    <i class="bi bi-box-seam"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 <!-- =======================================================
     TABLE
@@ -108,13 +236,9 @@
 
             <div>
 
-                <h3>
-                    Data Laporan
-                </h3>
+                <h3>Data Laporan</h3>
 
-                <span>
-                    Riwayat transaksi barang masuk dan barang keluar
-                </span>
+                <span>Riwayat transaksi barang masuk dan barang keluar</span>
 
             </div>
 
@@ -139,13 +263,9 @@
                 <tr>
 
                     <th width="150">Tanggal</th>
-
                     <th width="170">Jenis</th>
-
                     <th>Produk</th>
-
                     <th width="120">Jumlah</th>
-
                     <th>Keterangan</th>
 
                 </tr>
@@ -156,75 +276,61 @@
 
                 @forelse($laporan as $item)
 
-                <tr>
+                    <tr>
 
-                    <td>
+                        <td>
+                            {{ \Carbon\Carbon::parse($item['tanggal'])->format('d M Y') }}
+                        </td>
 
-                        {{ \Carbon\Carbon::parse($item['tanggal'])->format('d M Y') }}
+                        <td>
 
-                    </td>
+                           @if($item['jenis'] == 'Barang Masuk')
 
-                    <td>
+    <span class="badge bg-primary">
 
-                        @if($item['jenis'] == 'Barang Masuk')
+        <i class="bi bi-box-arrow-in-down me-1"></i>
 
-                            <span class="badge bg-primary">
+        Barang Masuk
 
-                                <i class="bi bi-box-arrow-in-down me-1"></i>
+    </span>
 
-                                Barang Masuk
+@else
 
-                            </span>
+    <span class="badge badge-keluar">
 
-                        @else
+        <i class="bi bi-box-arrow-up me-1"></i>
 
-                            <span class="badge bg-secondary">
+        Barang Keluar
 
-                                <i class="bi bi-box-arrow-up me-1"></i>
+    </span>
 
-                                Barang Keluar
+@endif
 
-                            </span>
+                        </td>
 
-                        @endif
+                        <td>{{ $item['produk'] }}</td>
 
-                    </td>
+                        <td>{{ $item['jumlah'] }}</td>
 
-                    <td>
+                        <td>{{ $item['keterangan'] ?: '-' }}</td>
 
-                        {{ $item['produk'] }}
-
-                    </td>
-
-                    <td>
-
-                        {{ $item['jumlah'] }}
-
-                    </td>
-
-                    <td>
-
-                        {{ $item['keterangan'] ?: '-' }}
-
-                    </td>
-
-                </tr>
+                    </tr>
 
                 @empty
 
-                <tr>
+                    <tr>
 
-                    <td colspan="5" class="text-center py-5">
+                        <td colspan="5" class="text-center py-5">
 
-                        <i class="bi bi-file-earmark-text fs-1 text-secondary"></i>
+                            <i class="bi bi-file-earmark-text fs-1 text-secondary"></i>
 
-                        <h5 class="mt-3">
-                            Belum ada data laporan
-                        </h5>
+                            <h5 class="mt-3">
+                                Belum ada data laporan
+                            </h5>
 
-                    </td>
+                        </td>
 
-                </tr>
+                    </tr>
 
                 @endforelse
 
@@ -235,3 +341,6 @@
     </div>
 
 </section>
+
+@endsection
+```
