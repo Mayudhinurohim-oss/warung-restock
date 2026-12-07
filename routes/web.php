@@ -2,19 +2,15 @@
 
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\LaporanController;
-use App\Http\Controllers\CategoryController;
-use App\Http\Controllers\ProductController;
-use App\Http\Controllers\SupplierController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\BarangMasukController;
-use App\Http\Controllers\BarangKeluarController;
-use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ActivityController;
-
-Route::get('/laporan',
-[LaporanController::class, 'index'])
-->name('laporan.index');
+use App\Http\Controllers\BarangKeluarController;
+use App\Http\Controllers\BarangMasukController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SupplierController;
 
 Route::get('/', function () {
     return redirect()->route('dashboard');
@@ -50,10 +46,16 @@ Route::middleware('auth')->group(function () {
             'destroy'
         ]);
 
-        Route::resource('activities', ActivityController::class)
-    ->only([
-        'index'
-    ]);
+    Route::resource('activities', ActivityController::class)
+        ->only([
+            'index'
+        ]);
+
+    Route::get('/laporan', [LaporanController::class, 'index'])
+        ->name('laporan.index');
+
+    Route::get('/laporan/pdf', [LaporanController::class, 'exportPdf'])
+        ->name('laporan.pdf');
 
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');
@@ -65,4 +67,4 @@ Route::middleware('auth')->group(function () {
         ->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

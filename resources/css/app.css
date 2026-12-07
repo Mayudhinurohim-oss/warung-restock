@@ -1113,3 +1113,23 @@ body{
     color:#fff;
     border:none;
 }
+
+.btn-toolbar-pdf{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    height:56px;
+    padding:0 24px;
+    border-radius:16px;
+    background:#dc2626;
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-toolbar-pdf:hover{
+    background:#b91c1c;
+    color:#fff;
+}

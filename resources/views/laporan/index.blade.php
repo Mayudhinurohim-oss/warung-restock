@@ -61,16 +61,20 @@
                     value="{{ request('tanggal_akhir') }}">
             </div>
 
-            <button type="submit" class="btn-toolbar-search">
-                <i class="bi bi-search"></i>
-                Tampilkan
-            </button>
+           <button type="submit" class="btn-toolbar-search">
+    <i class="bi bi-search"></i>
+    Tampilkan
+</button>
 
-            <a href="{{ route('laporan.index') }}"
-               class="btn-toolbar-reset">
-                Reset
-            </a>
-
+<a href="{{ route('laporan.index') }}"
+   class="btn-toolbar-reset">
+    Reset
+</a>
+<a href="{{ route('laporan.pdf', request()->query()) }}"
+   class="btn-toolbar-pdf">
+    <i class="bi bi-file-earmark-pdf"></i>
+    Export PDF
+</a>
         </div>
 
     </form>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\BarangMasuk;
 use App\Models\BarangKeluar;
 use Illuminate\Http\Request;
@@ -72,4 +73,66 @@ class LaporanController extends Controller
             'totalJumlahBarang'
         ));
     }
+
+    public function exportPdf(Request $request)
+{
+    $barangMasuk = BarangMasuk::with('product')
+        ->when($request->tanggal_awal, function ($query) use ($request) {
+            $query->whereDate('tanggal', '>=', $request->tanggal_awal);
+        })
+        ->when($request->tanggal_akhir, function ($query) use ($request) {
+            $query->whereDate('tanggal', '<=', $request->tanggal_akhir);
+        })
+        ->get()
+        ->map(function ($item) {
+            return [
+                'tanggal' => $item->tanggal,
+                'jenis' => 'Barang Masuk',
+                'produk' => $item->product->name,
+                'jumlah' => $item->jumlah,
+                'keterangan' => $item->keterangan,
+            ];
+        });
+
+    $barangKeluar = BarangKeluar::with('product')
+        ->when($request->tanggal_awal, function ($query) use ($request) {
+            $query->whereDate('tanggal', '>=', $request->tanggal_awal);
+        })
+        ->when($request->tanggal_akhir, function ($query) use ($request) {
+            $query->whereDate('tanggal', '<=', $request->tanggal_akhir);
+        })
+        ->get()
+        ->map(function ($item) {
+            return [
+                'tanggal' => $item->tanggal,
+                'jenis' => 'Barang Keluar',
+                'produk' => $item->product->name,
+                'jumlah' => $item->jumlah,
+                'keterangan' => $item->keterangan,
+            ];
+        });
+
+    $laporan = $barangMasuk
+        ->merge($barangKeluar)
+        ->sortByDesc('tanggal')
+        ->values();
+
+    if ($request->jenis == 'masuk') {
+        $laporan = $laporan->where('jenis', 'Barang Masuk')->values();
+    }
+
+    if ($request->jenis == 'keluar') {
+        $laporan = $laporan->where('jenis', 'Barang Keluar')->values();
+    }
+
+    $pdf = Pdf::loadView('laporan.pdf', [
+        'laporan' => $laporan,
+        'tanggalAwal' => $request->tanggal_awal,
+        'tanggalAkhir' => $request->tanggal_akhir,
+    ]);
+
+    $pdf->setPaper('A4', 'portrait');
+
+    return $pdf->download('Laporan-Restock-Warung.pdf');
+}
 }
