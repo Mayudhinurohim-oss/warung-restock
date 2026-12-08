@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Activity;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\BarangMasuk;
 use App\Models\BarangKeluar;
@@ -125,14 +126,29 @@ class LaporanController extends Controller
         $laporan = $laporan->where('jenis', 'Barang Keluar')->values();
     }
 
-    $pdf = Pdf::loadView('laporan.pdf', [
-        'laporan' => $laporan,
-        'tanggalAwal' => $request->tanggal_awal,
-        'tanggalAkhir' => $request->tanggal_akhir,
-    ]);
+    $totalBarangMasuk = $barangMasuk->count();
+    $totalBarangKeluar = $barangKeluar->count();
+    $totalTransaksi = $laporan->count();
+    $totalJumlahBarang = $barangMasuk->sum('jumlah') + $barangKeluar->sum('jumlah');
+$pdf = Pdf::loadView('laporan.pdf', [
+    'laporan'            => $laporan,
+    'tanggalAwal'        => $request->tanggal_awal,
+    'tanggalAkhir'       => $request->tanggal_akhir,
+    'totalBarangMasuk'   => $totalBarangMasuk,
+    'totalBarangKeluar'  => $totalBarangKeluar,
+    'totalTransaksi'     => $totalTransaksi,
+    'totalJumlahBarang'  => $totalJumlahBarang,
+]);
 
-    $pdf->setPaper('A4', 'portrait');
+$pdf->setPaper('A4', 'landscape');
 
-    return $pdf->download('Laporan-Restock-Warung.pdf');
+Activity::create([
+    'user_id' => auth()->id(),
+    'activity' => 'download',
+    'module' => 'Laporan',
+    'description' => 'Mengunduh laporan transaksi dalam format PDF',
+]);
+
+return $pdf->download('Laporan-Restock-Warung.pdf');
 }
 }

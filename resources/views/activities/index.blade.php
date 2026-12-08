@@ -83,6 +83,11 @@
                     Barang Keluar
                 </option>
 
+                <option value="download"
+                      {{ request('activity')=='download' ? 'selected' : '' }}>
+                    Download PDF
+                </option>
+
             </select>
 
             <button class="btn-toolbar-search">
@@ -237,14 +242,23 @@
 
             @break
 
-        @case('out')
+       @case('out')
 
-            <span class="badge bg-secondary">
-                <i class="bi bi-box-arrow-up me-1"></i>
-                Barang Keluar
-            </span>
+    <span class="badge bg-primary">
+        <i class="bi bi-box-arrow-up me-1"></i>
+        Barang Keluar
+    </span>
 
-            @break
+    @break
+
+@case('download')
+
+    <span class="badge bg-danger">
+        <i class="bi bi-file-earmark-pdf me-1"></i>
+        Download PDF
+    </span>
+
+    @break
 
         @default
 

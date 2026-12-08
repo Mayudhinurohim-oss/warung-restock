@@ -15,7 +15,7 @@
             </h2>
 
             <p class="dashboard-subtitle">
-                Selamat datang kembali,
+                Selamat datang 
                 <strong>{{ Auth::user()->name }}</strong>!
             </p>
 
@@ -513,12 +513,6 @@
 
 
             <div class="card-body text-center py-5">
-
-                <i class="bi bi-check-circle-fill text-success display-4"></i>
-
-                <h5 class="mt-3">
-                    Dashboard Siap Digunakan
-                </h5>
 
                 <p class="text-muted mb-0">
                     Seluruh menu siap digunakan untuk mengelola data warung.
