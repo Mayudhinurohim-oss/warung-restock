@@ -327,11 +327,9 @@
 
     </div>
 
-    <div class="d-flex justify-content-end mt-4">
-
-        {{ $activities->links() }}
-
-    </div>
+   <div class="mt-4">
+    {{ $activities->links() }}
+</div>
 
 </section>
 
